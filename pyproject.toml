@@ -1,0 +1,21 @@
+[project]
+name = "cliniccare"
+version = "1.0.0"
+description = "Clinic appointment, billing and notification system (SDLC course project)"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["e2e: browser tests with Selenium (need Chrome)"]
+addopts = "-ra"
+
+[tool.coverage.run]
+source = ["clinic"]
+branch = true
+omit = ["clinic/__main__.py"]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
+skip_covered = false
+exclude_lines = ["pragma: no cover", "if __name__ == .__main__.:", "@abstractmethod"]

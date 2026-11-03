@@ -1,0 +1,6 @@
+-r requirements.txt
+pytest==9.2.0
+pytest-cov==7.1.0
+flake8==7.5.0
+selenium==4.54.0
+markdown==3.11.4   # only for scripts/build_report_pdf.py
