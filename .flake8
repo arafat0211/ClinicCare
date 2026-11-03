@@ -1,0 +1,5 @@
+[flake8]
+max-line-length = 100
+exclude = .git,__pycache__,.venv,venv,build,dist,data
+per-file-ignores =
+    clinic/repositories.py:E704
