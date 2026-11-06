@@ -1,0 +1,14 @@
+services:
+  clinic:
+    build: .
+    image: cliniccare:latest
+    ports:
+      - "5000:5000"
+    environment:
+      CLINIC_SECRET: change-me-in-production
+    volumes:
+      - clinic-data:/data
+    restart: unless-stopped
+
+volumes:
+  clinic-data:
