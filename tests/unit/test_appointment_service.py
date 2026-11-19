@@ -122,6 +122,17 @@ def test_unknown_patient(service):
         service.book(404, 10, datetime(2030, 1, 7, 9))
 
 
+def test_failing_observer_does_not_undo_booking(service, repos, observer):
+    broken = MagicMock(spec=AppointmentObserver)
+    broken.on_event.side_effect = RuntimeError("SMS gateway down")
+    service.detach(observer)
+    service.attach(broken)
+    service.attach(observer)
+    service.attach(observer)  # attaching twice has no effect
+    appt = service.book(1, 10, datetime(2030, 1, 7, 9))
+    assert appt.id == 99
+    observer.on_event.assert_called_once()
+
 
 def test_detached_observer_is_not_called(service, observer):
     service.detach(observer)
