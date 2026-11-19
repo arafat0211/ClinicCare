@@ -48,8 +48,13 @@ class AppointmentService:
             self._observers.remove(observer)
 
     def _notify(self, event: AppointmentEvent) -> None:
+        # The appointment is already saved; a failing observer (e.g. SMS down)
+        # must not undo it, so errors are logged and the next observer still runs.
         for observer in list(self._observers):
-            observer.on_event(event)
+            try:
+                observer.on_event(event)
+            except Exception:  # noqa: BLE001 - deliberate isolation of observers
+                log.exception("Observer %s failed for %s", type(observer).__name__, event.type)
 
     # ------------------------------------------------------------------ queries
     def free_slots(self, doctor_id: int, day: DateLike) -> List[datetime]:
