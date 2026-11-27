@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Edit patient{% endblock %}
+{% block content %}
+<h1>Edit {{ patient.name }}</h1>
+<form class="card grid" method="post">
+  <div><label for="name">Full name</label><input id="name" name="name" value="{{ patient.name }}" required></div>
+  <div><label for="dob">Date of birth</label><input type="date" id="dob" name="dob" value="{{ patient.dob.isoformat() }}" required></div>
+  <div><label for="phone">Phone</label><input id="phone" name="phone" value="{{ patient.phone }}" required></div>
+  <div><label for="email">Email</label><input type="email" id="email" name="email" value="{{ patient.email }}"></div>
+  <div><label for="preferred_channel">Notify by</label>
+    <select id="preferred_channel" name="preferred_channel">
+      {% for ch in channels %}<option value="{{ ch }}" {{ 'selected' if ch == patient.preferred_channel }}>{{ ch.upper() }}</option>{% endfor %}
+    </select></div>
+  <div><label><input type="checkbox" name="has_insurance" value="1" {{ 'checked' if patient.has_insurance }}> Has insurance</label></div>
+  <div><button type="submit">Save</button> <a class="btn secondary" href="{{ url_for('clinic.patients') }}">Back</a></div>
+</form>
+{% endblock %}

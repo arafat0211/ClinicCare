@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Reschedule{% endblock %}
+{% block content %}
+<h1>Reschedule appointment #{{ appt.id }}</h1>
+<p>{{ patient.name if patient }} with Dr. {{ doctor.name if doctor }} — currently {{ appt.start|dt }}</p>
+<form class="card grid" method="get">
+  <div><label for="day">New day</label><input type="date" id="day" name="day" value="{{ day.isoformat() }}"></div>
+  <div><button type="submit" class="secondary">Show free slots</button></div>
+</form>
+<div class="card">
+  {% if slots %}
+  <form method="post" class="slots">
+    {% for s in slots %}<button name="start" value="{{ s.isoformat() }}" class="slot">{{ s.strftime('%H:%M') }}</button>{% endfor %}
+  </form>
+  {% else %}<p class="muted">No free slots on this day.</p>{% endif %}
+</div>
+{% endblock %}

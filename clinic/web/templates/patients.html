@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Patients{% endblock %}
+{% block content %}
+<h1>Patients</h1>
+<form class="card" method="post" id="register-form">
+  <h2 style="margin-top:0">Register patient</h2>
+  <div class="grid">
+    <div><label for="name">Full name</label><input id="name" name="name" required></div>
+    <div><label for="dob">Date of birth</label><input type="date" id="dob" name="dob" required></div>
+    <div><label for="phone">Phone</label><input id="phone" name="phone" required placeholder="01711000000"></div>
+    <div><label for="email">Email (optional)</label><input type="email" id="email" name="email"></div>
+    <div><label for="preferred_channel">Notify by</label>
+      <select id="preferred_channel" name="preferred_channel">
+        {% for ch in channels %}<option value="{{ ch }}" {{ 'selected' if ch == 'sms' }}>{{ ch.upper() }}</option>{% endfor %}
+      </select></div>
+    <div><label><input type="checkbox" id="has_insurance" name="has_insurance" value="1"> Has insurance</label></div>
+    <div><button type="submit" id="register">Register</button></div>
+  </div>
+</form>
+<form method="get" class="grid" style="margin-bottom:12px">
+  <div><label for="q">Search by name or phone</label><input id="q" name="q" value="{{ q }}"></div>
+  <div><button type="submit" class="secondary" id="search">Search</button></div>
+</form>
+<table id="patients">
+  <tr><th>ID</th><th>Name</th><th>DOB</th><th>Phone</th><th>Email</th><th>Insured</th><th>Channel</th><th></th></tr>
+  {% for p in patients %}
+  <tr>
+    <td>{{ p.id }}</td><td>{{ p.name }}</td><td>{{ p.dob.isoformat() }}</td><td>{{ p.phone }}</td>
+    <td>{{ p.email }}</td><td>{{ 'Yes' if p.has_insurance else 'No' }}</td><td>{{ p.preferred_channel.upper() }}</td>
+    <td><a href="{{ url_for('clinic.edit_patient', patient_id=p.id) }}">Edit</a></td>
+  </tr>
+  {% else %}
+  <tr><td colspan="8" class="muted">No patients found.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
