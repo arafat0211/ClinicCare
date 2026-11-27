@@ -1,0 +1,34 @@
+:root { --ink:#1f2933; --muted:#616e7c; --line:#d9e2ec; --brand:#2457c5; --ok:#1d7a46; --err:#b42318; --bg:#f7f9fc; }
+* { box-sizing: border-box; }
+body { margin:0; font:15px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+header { background:#fff; border-bottom:1px solid var(--line); }
+header .bar { max-width:1080px; margin:auto; display:flex; gap:24px; align-items:center; padding:12px 20px; }
+header .logo { font-weight:700; color:var(--brand); font-size:18px; }
+nav a { color:var(--muted); text-decoration:none; margin-right:16px; }
+nav a.active, nav a:hover { color:var(--brand); }
+main { max-width:1080px; margin:24px auto; padding:0 20px; }
+h1 { font-size:22px; margin:0 0 16px; }
+h2 { font-size:17px; margin:24px 0 8px; }
+.card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:16px; margin-bottom:16px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); gap:12px; align-items:end; }
+label { display:block; font-size:13px; color:var(--muted); }
+input, select { width:100%; padding:7px 9px; border:1px solid var(--line); border-radius:6px; font:inherit; }
+input[type=checkbox] { width:auto; }
+button, .btn { background:var(--brand); color:#fff; border:0; border-radius:6px; padding:8px 14px; font:inherit; cursor:pointer; text-decoration:none; display:inline-block; }
+button.secondary, .btn.secondary { background:#fff; color:var(--brand); border:1px solid var(--brand); }
+button.danger { background:var(--err); }
+table { width:100%; border-collapse:collapse; background:#fff; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:middle; }
+th { font-size:13px; color:var(--muted); font-weight:600; }
+td form { display:inline; }
+.flash { padding:10px 14px; border-radius:6px; margin-bottom:12px; }
+.flash.ok { background:#e7f6ec; color:var(--ok); }
+.flash.error { background:#fdecea; color:var(--err); }
+.slots { display:flex; flex-wrap:wrap; gap:8px; }
+.slots button { min-width:78px; }
+.badge { font-size:12px; padding:2px 8px; border-radius:10px; background:#eef2f7; }
+.badge.SCHEDULED { background:#e8efff; color:var(--brand); }
+.badge.COMPLETED { background:#e7f6ec; color:var(--ok); }
+.badge.CANCELLED { background:#fdecea; color:var(--err); }
+.muted { color:var(--muted); }
+.weekdays label { display:inline-block; margin-right:8px; color:var(--ink); }

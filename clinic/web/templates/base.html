@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ClinicCare{% endblock %} · ClinicCare</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <span class="logo">ClinicCare</span>
+    <nav>
+      {% set ep = request.endpoint or '' %}
+      <a id="nav-dashboard" href="{{ url_for('clinic.dashboard') }}" class="{{ 'active' if ep == 'clinic.dashboard' }}">Appointments</a>
+      <a id="nav-book" href="{{ url_for('clinic.book_form') }}" class="{{ 'active' if ep == 'clinic.book_form' }}">Book</a>
+      <a id="nav-patients" href="{{ url_for('clinic.patients') }}" class="{{ 'active' if 'patient' in ep }}">Patients</a>
+      <a id="nav-doctors" href="{{ url_for('clinic.doctors') }}" class="{{ 'active' if ep == 'clinic.doctors' }}">Doctors</a>
+      <a id="nav-invoices" href="{{ url_for('clinic.invoices') }}" class="{{ 'active' if ep == 'clinic.invoices' }}">Billing</a>
+      <a id="nav-outbox" href="{{ url_for('clinic.outbox') }}" class="{{ 'active' if ep == 'clinic.outbox' }}">Notifications</a>
+    </nav>
+  </div>
+</header>
+<main>
+  {% for category, message in get_flashed_messages(with_categories=true) %}
+    <div class="flash {{ category }}" role="status">{{ message }}</div>
+  {% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

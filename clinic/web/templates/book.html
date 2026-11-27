@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Book appointment{% endblock %}
+{% block content %}
+<h1>Book an appointment</h1>
+<form class="card grid" method="get" id="slot-search">
+  <div><label for="patient_id">Patient</label>
+    <select id="patient_id" name="patient_id" required>
+      <option value="">— choose —</option>
+      {% for p in patients %}<option value="{{ p.id }}" {{ 'selected' if p.id == patient_id }}>{{ p.name }} ({{ p.phone }})</option>{% endfor %}
+    </select></div>
+  <div><label for="doctor_id">Doctor</label>
+    <select id="doctor_id" name="doctor_id" required>
+      <option value="">— choose —</option>
+      {% for d in doctors %}<option value="{{ d.id }}" {{ 'selected' if d.id == doctor_id }}>Dr. {{ d.name }} — {{ d.specialisation }}</option>{% endfor %}
+    </select></div>
+  <div><label for="day">Day</label><input type="date" id="day" name="day" value="{{ day.isoformat() }}"></div>
+  <div><button type="submit" id="show-slots">Show free slots</button></div>
+</form>
+{% if slots is not none %}
+<div class="card">
+  <h2 style="margin-top:0">Free slots on {{ day.strftime('%a %d %b') }}</h2>
+  {% if slots and patient_id %}
+  <form method="post" class="slots" id="slots">
+    <input type="hidden" name="patient_id" value="{{ patient_id }}">
+    <input type="hidden" name="doctor_id" value="{{ doctor_id }}">
+    {% for s in slots %}<button name="start" value="{{ s.isoformat() }}" class="slot">{{ s.strftime('%H:%M') }}</button>{% endfor %}
+  </form>
+  {% elif not patient_id %}
+  <p class="muted">Choose a patient first.</p>
+  {% else %}
+  <p class="muted" id="no-slots">No free slots (doctor not working, on leave, or fully booked).</p>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

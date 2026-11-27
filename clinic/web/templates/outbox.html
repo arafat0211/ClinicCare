@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Notifications{% endblock %}
+{% block content %}
+<h1>Notification outbox</h1>
+<p class="muted">Email and SMS sending is simulated: every message is stored here instead of being delivered.</p>
+<table id="outbox">
+  <tr><th>#</th><th>Sent</th><th>Channel</th><th>To</th><th>Message</th></tr>
+  {% for m in messages %}
+  <tr><td>{{ m.id }}</td><td>{{ m.sent_at|dt }}</td><td>{{ m.channel.upper() }}</td><td>{{ m.recipient }}</td><td class="body">{{ m.body }}</td></tr>
+  {% else %}
+  <tr><td colspan="5" class="muted">No messages sent yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

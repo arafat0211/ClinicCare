@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Billing{% endblock %}
+{% block content %}
+<h1>Invoices</h1>
+<p class="muted">An invoice is created automatically when a visit is marked complete, using the cheapest rule the patient qualifies for. You can override the rule before payment.</p>
+<table id="invoices">
+  <tr><th>#</th><th>Visit</th><th>Patient</th><th>Doctor</th><th>Fee</th><th>Rule</th><th>Amount</th><th>Status</th><th></th></tr>
+  {% for inv, appt, patient, doctor in rows %}
+  <tr>
+    <td>{{ inv.id }}</td><td>{{ appt.start|dt }}</td><td>{{ patient.name if patient }}</td><td>Dr. {{ doctor.name if doctor }}</td>
+    <td>{{ '%.2f'|format(inv.base_fee) }}</td><td>{{ inv.pricing_rule }}</td>
+    <td class="amount"><strong>{{ '%.2f'|format(inv.amount) }}</strong></td>
+    <td>{% if inv.paid %}<span class="badge COMPLETED">Paid</span> <span class="muted">{{ inv.payment_ref }}</span>{% else %}<span class="badge">Unpaid</span>{% endif %}</td>
+    <td>{% if not inv.paid %}
+      <form method="post" action="{{ url_for('clinic.reprice_invoice', invoice_id=inv.id) }}">
+        <select name="strategy" style="width:auto">{% for name, label in strategies %}<option value="{{ name }}" {{ 'selected' if name == inv.pricing_rule }}>{{ label }}</option>{% endfor %}</select>
+        <button class="secondary">Apply</button></form>
+      <form method="post" action="{{ url_for('clinic.pay_invoice', invoice_id=inv.id) }}"><button id="pay-{{ inv.id }}">Record payment</button></form>
+    {% endif %}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="9" class="muted">No invoices yet. Complete a visit to create one.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

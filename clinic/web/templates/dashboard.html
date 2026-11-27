@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Appointments{% endblock %}
+{% block content %}
+<h1>Appointments on {{ day.strftime('%A %d %B %Y') }}</h1>
+<form class="card grid" method="get">
+  <div><label for="day">Day</label><input type="date" id="day" name="day" value="{{ day.isoformat() }}"></div>
+  <div><button type="submit" class="secondary">Show</button> <a class="btn" href="{{ url_for('clinic.book_form', day=day.isoformat()) }}">+ Book</a></div>
+</form>
+{% if appointments %}
+<table id="appointments">
+  <tr><th>#</th><th>Time</th><th>Patient</th><th>Doctor</th><th>Status</th><th>Actions</th></tr>
+  {% for a in appointments %}
+  <tr>
+    <td>{{ a.id }}</td>
+    <td>{{ a.start.strftime('%H:%M') }}–{{ a.end.strftime('%H:%M') }}</td>
+    <td>{{ patients[a.patient_id].name if a.patient_id in patients else a.patient_id }}</td>
+    <td>Dr. {{ doctors[a.doctor_id].name if a.doctor_id in doctors else a.doctor_id }}</td>
+    <td><span class="badge {{ a.status.value }}">{{ a.status.value.title() }}</span></td>
+    <td>
+      {% if a.status == Status.SCHEDULED %}
+      <form method="post" action="{{ url_for('clinic.change_status', appointment_id=a.id, action='complete') }}"><button id="complete-{{ a.id }}">Complete</button></form>
+      <a class="btn secondary" id="reschedule-{{ a.id }}" href="{{ url_for('clinic.reschedule', appointment_id=a.id) }}">Reschedule</a>
+      <form method="post" action="{{ url_for('clinic.change_status', appointment_id=a.id, action='cancel') }}"><button class="danger" id="cancel-{{ a.id }}">Cancel</button></form>
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p class="muted">No appointments on this day.</p>
+{% endif %}
+{% endblock %}
